@@ -1,6 +1,6 @@
 import hashlib
 
-key = "ckczppom"
+key = "abcdef"
 i = 0
 found5 = False
 
