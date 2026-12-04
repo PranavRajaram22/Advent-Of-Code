@@ -32,7 +32,6 @@ for y, row in enumerate(grid):
             trees.append((x, y))
 
 pairs = list(combinations(trees, 2))
-sides_of_squares = set()
 for pair in pairs:
     (x1, y1), (x2, y2) = pair
     sidelength_rise = y2-y1
@@ -44,9 +43,8 @@ for pair in pairs:
     y3 = y1 + sidelength_run
     y4 = y2 + sidelength_run
     if 0 <= y3 < len(grid) and 0 <= y4 < len(grid) and 0 <= x3 < len(grid[0]) and 0 <= x4 < len(grid[0]):
-        if grid[y3][x3] == '#' and grid[y4][x4] == '#' and not any(i in sides_of_squares for i in list(permutations(((x1, y1), (x2, y2), (x3, y3), (x4, y4))))):
+        if grid[y3][x3] == '#' and grid[y4][x4] == '#':
             c += 1
-            sides_of_squares.add(((x1, y1), (x2, y2), (x3, y3), (x4, y4)))
 
-
+c = c//2
 print(f"Part 2: {c}")
