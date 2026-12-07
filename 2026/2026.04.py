@@ -1,16 +1,5 @@
-from copy import copy
 from itertools import batched
 from functions_i_use_a_lot import transpose
-
-
-def dec2hex(num):
-    if num == 0:
-        return 0
-    ans = ""
-    while num > 0:
-        ans = str(num%6) + ans
-        num //= 6
-    return int(ans)
 
 letters = ['r', 'o', 'y', 'g', 'b', 'v']
 
